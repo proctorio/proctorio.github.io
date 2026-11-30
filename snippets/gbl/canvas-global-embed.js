@@ -18,6 +18,22 @@
 
 (function()
 {
+    // Canvas hosts listed here load Proctorio's extensionless Canvas boot instead of this script.
+    // An empty list keeps every host on this script.
+    if (function()
+    {
+        var hosts = [];
+        if (hosts.indexOf(window.location.hostname) === -1)
+            return false;
+
+        var boot = document.createElement('script');
+        boot.src = 'https://cdn.proctorio.com/sentra/v/1.0.5/canvas/boot.js';
+        (document.head || document.getElementsByTagName('head')[0]).appendChild(boot);
+
+        return true;
+    }())
+        return;
+
     // hold reference to the "drip"
     // this is a css file that hides things that we don't want to have shown
     var global_embed_drip = null;
@@ -138,7 +154,7 @@
             // build and return the url for the image that we should show
             // we need chrome or the extension
             // we are running high density or regular
-            return '//az545770.vo.msecnd.net/img/1/' + browser_language + '/' + (helpers.check_for_lti() ? (helpers.is_chrome() ? 'er' : 'cr') : 'isi') + (is_high_density() ? '@2x' : '') + '.gif';
+            return 'https://cdn.proctorauth.com/legacy/img/1/' + browser_language + '/' + (helpers.check_for_lti() ? (helpers.is_chrome() ? 'er' : 'cr') : 'isi') + (is_high_density() ? '@2x' : '') + '.gif';
         },
 
         /*
